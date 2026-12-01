@@ -1,0 +1,6 @@
+{"failure_mode_id":"FM-001","failure_mode_name":"Bearing Wear","subsystem":"Mechanical","default_severity":"HIGH","avg_repair_hours":14.0}
+{"failure_mode_id":"FM-002","failure_mode_name":"Thermal Overload","subsystem":"Thermal","default_severity":"CRITICAL","avg_repair_hours":22.0}
+{"failure_mode_id":"FM-003","failure_mode_name":"Hydraulic Seal Leak","subsystem":"Hydraulic","default_severity":"HIGH","avg_repair_hours":10.5}
+{"failure_mode_id":"FM-004","failure_mode_name":"Sensor Calibration Drift","subsystem":"Electrical","default_severity":"LOW","avg_repair_hours":4.0}
+{"failure_mode_id":"FM-005","failure_mode_name":"Gearbox Fatigue","subsystem":"Mechanical","default_severity":"CRITICAL","avg_repair_hours":28.0}
+{"failure_mode_id":"FM-006","failure_mode_name":"Power Supply Fault","subsystem":"Electrical","default_severity":"MEDIUM","avg_repair_hours":8.0}

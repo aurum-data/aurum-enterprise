@@ -1,0 +1,2 @@
+{"facility_id":"FAC-001","facility_name":"Chicago Heavy Machining","region":"North America","country":"USA","timezone":"America\/Chicago","capacity_tier":"Tier-1","downtime_cost_per_hour_usd":14897.24,"operational_risk_factor":1.15}
+{"facility_id":"FAC-002","facility_name":"Stuttgart Precision Plant","region":"Europe","country":"Germany","timezone":"Europe\/Berlin","capacity_tier":"Tier-1","downtime_cost_per_hour_usd":16100.98,"operational_risk_factor":0.85}

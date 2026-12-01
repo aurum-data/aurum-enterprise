@@ -1,0 +1,274 @@
+{
+  "scale": "smoke",
+  "seed": 42,
+  "inject_faults": true,
+  "generated_at": "2026-12-01T19:55:44.132131+00:00",
+  "tables": {
+    "facilities": {
+      "rows": 2,
+      "columns": [
+        "facility_id",
+        "facility_name",
+        "region",
+        "country",
+        "timezone",
+        "capacity_tier",
+        "downtime_cost_per_hour_usd",
+        "operational_risk_factor"
+      ]
+    },
+    "equipment_types": {
+      "rows": 5,
+      "columns": [
+        "asset_type_id",
+        "asset_type_name",
+        "category",
+        "expected_mtbf_hours",
+        "default_criticality",
+        "nominal_temp_c",
+        "nominal_vibration_mm_s",
+        "nominal_pressure_bar",
+        "nominal_rpm"
+      ]
+    },
+    "failure_modes": {
+      "rows": 6,
+      "columns": [
+        "failure_mode_id",
+        "failure_mode_name",
+        "subsystem",
+        "default_severity",
+        "avg_repair_hours"
+      ]
+    },
+    "assets": {
+      "rows": 25,
+      "columns": [
+        "asset_id",
+        "facility_id",
+        "asset_type_id",
+        "serial_number",
+        "install_date",
+        "criticality",
+        "status",
+        "operating_hours_total",
+        "updated_at"
+      ]
+    },
+    "suppliers": {
+      "rows": 6,
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "region",
+        "supplier_tier",
+        "contracted_lead_time_days",
+        "quality_rating"
+      ]
+    },
+    "spare_parts": {
+      "rows": 20,
+      "columns": [
+        "part_id",
+        "part_sku",
+        "part_name",
+        "category",
+        "primary_supplier_id",
+        "unit_cost_usd",
+        "reorder_point",
+        "is_critical_spare"
+      ]
+    },
+    "personnel": {
+      "rows": 16,
+      "columns": [
+        "personnel_id",
+        "facility_id",
+        "full_name",
+        "email",
+        "employee_ssn_last4",
+        "job_role",
+        "qualification_level",
+        "hire_date"
+      ]
+    },
+    "personnel_qualifications": {
+      "rows": 16,
+      "columns": [
+        "qualification_id",
+        "personnel_id",
+        "certification_name",
+        "qualification_level",
+        "issued_date",
+        "expiry_date",
+        "is_active"
+      ]
+    },
+    "training_records": {
+      "rows": 16,
+      "columns": [
+        "training_id",
+        "personnel_id",
+        "course_name",
+        "completed_date",
+        "score_pct",
+        "hours_completed"
+      ]
+    },
+    "asset_operating_histories": {
+      "rows": 100,
+      "columns": [
+        "history_id",
+        "asset_id",
+        "facility_id",
+        "week_start_date",
+        "operating_hours",
+        "utilization_pct",
+        "load_factor"
+      ]
+    },
+    "equipment_failures": {
+      "rows": 8,
+      "columns": [
+        "failure_id",
+        "asset_id",
+        "facility_id",
+        "failure_mode_id",
+        "failure_timestamp",
+        "severity",
+        "downtime_hours",
+        "estimated_lost_production_usd"
+      ]
+    },
+    "sensor_readings": {
+      "rows": 1003,
+      "columns": [
+        "reading_id",
+        "asset_id",
+        "reading_timestamp",
+        "temperature_c",
+        "vibration_mm_s",
+        "pressure_bar",
+        "rpm",
+        "anomaly_flag",
+        "firmware_version_drift"
+      ]
+    },
+    "inventory_transactions": {
+      "rows": 60,
+      "columns": [
+        "inventory_txn_id",
+        "facility_id",
+        "part_id",
+        "transaction_date",
+        "transaction_type",
+        "quantity_change",
+        "unit_cost_usd",
+        "is_stockout_event"
+      ]
+    },
+    "purchase_orders": {
+      "rows": 40,
+      "columns": [
+        "purchase_order_id",
+        "facility_id",
+        "supplier_id",
+        "part_id",
+        "order_date",
+        "promised_delivery_date",
+        "quantity_ordered",
+        "unit_price_usd",
+        "total_order_value_usd"
+      ]
+    },
+    "supplier_deliveries": {
+      "rows": 40,
+      "columns": [
+        "delivery_id",
+        "purchase_order_id",
+        "supplier_id",
+        "actual_delivery_date",
+        "quantity_delivered",
+        "delay_days",
+        "is_on_time_in_full"
+      ]
+    },
+    "maintenance_work_orders": {
+      "rows": 27,
+      "columns": [
+        "work_order_id",
+        "asset_id",
+        "facility_id",
+        "failure_id",
+        "assigned_personnel_id",
+        "work_order_type",
+        "opened_timestamp",
+        "labor_hours",
+        "parts_cost_usd",
+        "total_cost_usd",
+        "downtime_hours",
+        "parts_shortage_delay_hours",
+        "status"
+      ]
+    },
+    "operational_incidents": {
+      "rows": 3,
+      "columns": [
+        "incident_id",
+        "facility_id",
+        "asset_id",
+        "personnel_id",
+        "incident_date",
+        "incident_type",
+        "severity_score",
+        "lost_hours",
+        "financial_impact_usd"
+      ]
+    },
+    "production_output": {
+      "rows": 60,
+      "columns": [
+        "production_id",
+        "facility_id",
+        "production_date",
+        "target_units",
+        "units_produced",
+        "scrap_units",
+        "operating_hours",
+        "oee_pct"
+      ]
+    },
+    "operating_expenses": {
+      "rows": 8,
+      "columns": [
+        "expense_id",
+        "facility_id",
+        "expense_date",
+        "expense_category",
+        "amount_usd"
+      ]
+    },
+    "financial_transactions": {
+      "rows": 72,
+      "columns": [
+        "financial_txn_id",
+        "facility_id",
+        "transaction_date",
+        "account_category",
+        "reference_id",
+        "amount_usd"
+      ]
+    },
+    "cdc_events": {
+      "rows": 6,
+      "columns": [
+        "seq_id",
+        "entity",
+        "op",
+        "record_key",
+        "event_ts",
+        "payload_json"
+      ]
+    }
+  }
+}

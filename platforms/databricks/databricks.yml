@@ -1,0 +1,51 @@
+# Databricks Declarative Automation Bundle (DAB) — Profile B (Free Edition Serverless)
+# Note: Free Edition is serverless-only (max 5 concurrent tasks). If CLI/PAT auth is restricted
+# in your Free Edition workspace, import notebooks manually via the Workspace UI (see guide).
+
+bundle:
+  name: meridian-enterprise-accelerator
+
+variables:
+  catalog:
+    description: "Unity Catalog target catalog (e.g., workspace or meridian_dev)"
+    default: "workspace"
+
+resources:
+  jobs:
+    meridian_medallion_job:
+      name: "Meridian Medallion Pipeline (Free Edition Serverless)"
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_ingestion.py
+            base_parameters:
+              catalog: ${var.catalog}
+        - task_key: silver_transformation
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ./notebooks/02_silver_transformation.py
+            base_parameters:
+              catalog: ${var.catalog}
+        - task_key: gold_dimensional_marts
+          depends_on:
+            - task_key: silver_transformation
+          notebook_task:
+            notebook_path: ./notebooks/03_gold_dimensional_marts.py
+            base_parameters:
+              catalog: ${var.catalog}
+        - task_key: parity_export
+          depends_on:
+            - task_key: gold_dimensional_marts
+          notebook_task:
+            notebook_path: ./notebooks/04_parity_export.py
+            base_parameters:
+              catalog: ${var.catalog}
+
+targets:
+  free_edition:
+    mode: development
+    default: true
+    variables:
+      catalog: "workspace"

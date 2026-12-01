@@ -1,0 +1,17 @@
+personnel_id,facility_id,full_name,email,employee_ssn_last4,job_role,qualification_level,hire_date
+PER-00001,FAC-001,Carlos Tanaka,carlos.tanaka.1@meridian-industrial.example,7296,Reliability Engineer,2,2021-02-16
+PER-00002,FAC-001,Carlos Vargas,carlos.vargas.2@meridian-industrial.example,8007,Plant Operator,3,2020-12-18
+PER-00003,FAC-001,Elena Brooks,elena.brooks.3@meridian-industrial.example,3449,Safety Inspector,1,2023-03-22
+PER-00004,FAC-001,Carlos Patel,carlos.patel.4@meridian-industrial.example,5101,Maintenance Technician,2,2021-05-29
+PER-00005,FAC-001,Marcus Silva,marcus.silva.5@meridian-industrial.example,6212,Reliability Engineer,2,2023-02-11
+PER-00006,FAC-001,Nadia Chen,nadia.chen.6@meridian-industrial.example,7825,Plant Operator,3,2021-10-17
+PER-00007,FAC-001,Elena Schmidt,elena.schmidt.7@meridian-industrial.example,6645,Safety Inspector,3,2025-07-18
+PER-00008,FAC-001,Sofia Kowalski,sofia.kowalski.8@meridian-industrial.example,1759,Maintenance Technician,2,2020-12-23
+PER-00009,FAC-002,Alex Patel,alex.patel.9@meridian-industrial.example,5445,Reliability Engineer,2,2021-10-23
+PER-00010,FAC-002,Jordan Kowalski,jordan.kowalski.10@meridian-industrial.example,1930,Plant Operator,3,2020-12-07
+PER-00011,FAC-002,Jordan Vargas,jordan.vargas.11@meridian-industrial.example,9325,Safety Inspector,3,2023-03-22
+PER-00012,FAC-002,Marcus Kowalski,marcus.kowalski.12@meridian-industrial.example,6317,Maintenance Technician,1,2025-03-03
+PER-00013,FAC-002,Carlos Tanaka,carlos.tanaka.13@meridian-industrial.example,5340,Reliability Engineer,3,2025-09-28
+PER-00014,FAC-002,Alex Vargas,alex.vargas.14@meridian-industrial.example,5379,Plant Operator,3,2023-04-05
+PER-00015,FAC-002,Carlos Patel,carlos.patel.15@meridian-industrial.example,6144,Safety Inspector,3,2020-11-03
+PER-00016,FAC-002,Priya Weber,priya.weber.16@meridian-industrial.example,3983,Maintenance Technician,3,2020-07-25

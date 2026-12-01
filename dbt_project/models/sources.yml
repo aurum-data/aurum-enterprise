@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: meridian_silver
+    description: "Cleansed, deduplicated, and CDC-merged Silver layer tables for Meridian Industrial Systems."
+    schema: "{{ 'silver' if target.type == 'duckdb' else ('SILVER' if target.type == 'snowflake' else 'silver') }}"
+    loaded_at_field: "cast(_ingested_at as timestamp)"
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 72, period: hour}
+    tables:
+      - name: facilities
+      - name: equipment_types
+      - name: failure_modes
+      - name: assets
+      - name: suppliers
+      - name: spare_parts
+      - name: personnel
+      - name: personnel_qualifications
+      - name: training_records
+      - name: asset_operating_histories
+      - name: equipment_failures
+      - name: sensor_readings
+      - name: inventory_transactions
+      - name: purchase_orders
+      - name: supplier_deliveries
+      - name: maintenance_work_orders
+      - name: operational_incidents
+      - name: production_output
+      - name: operating_expenses
+      - name: financial_transactions

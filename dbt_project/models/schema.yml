@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_facility
+    description: "Conformed industrial facility dimension."
+    columns:
+      - name: facility_sk
+        tests: [unique, not_null]
+      - name: facility_id
+        tests: [unique, not_null]
+
+  - name: dim_asset
+    description: "Current state of industrial assets (SCD2 history in snap_dim_asset_scd2)."
+    columns:
+      - name: asset_sk
+        tests: [unique, not_null]
+      - name: asset_id
+        tests: [unique, not_null]
+
+  - name: dim_supplier
+    columns:
+      - name: supplier_id
+        tests: [unique, not_null]
+
+  - name: dim_part
+    columns:
+      - name: part_id
+        tests: [unique, not_null]
+
+  - name: dim_personnel
+    description: "Governed personnel dimension with PII masked by default."
+    columns:
+      - name: personnel_id
+        tests: [unique, not_null]
+
+  - name: fact_maintenance
+    description: "Grain: one maintenance work order."
+    columns:
+      - name: work_order_id
+        tests: [unique, not_null]
+      - name: work_order_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["REACTIVE", "PLANNED", "PREDICTIVE", "INSPECTION"]
+
+  - name: fact_equipment_failure
+    columns:
+      - name: failure_id
+        tests: [unique, not_null]
+
+  - name: fact_sensor_reading
+    columns:
+      - name: reading_id
+        tests: [unique, not_null]
+
+  - name: mart_executive_kpi_summary
+    description: "Canonical cross-platform executive KPI summary per facility."
+    columns:
+      - name: facility_id
+        tests: [unique, not_null]
+
+  - name: mart_ml_failure_features
+    description: "Governed downstream ML feature table for predictive maintenance."
+    columns:
+      - name: asset_id
+        tests: [unique, not_null]

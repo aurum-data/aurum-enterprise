@@ -1,0 +1,3 @@
+facility_id,facility_name,region,country,timezone,capacity_tier,downtime_cost_per_hour_usd,operational_risk_factor
+FAC-001,Chicago Heavy Machining,North America,USA,America/Chicago,Tier-1,14897.24,1.15
+FAC-002,Stuttgart Precision Plant,Europe,Germany,Europe/Berlin,Tier-1,16100.98,0.85

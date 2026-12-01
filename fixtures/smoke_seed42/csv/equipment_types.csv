@@ -1,0 +1,6 @@
+asset_type_id,asset_type_name,category,expected_mtbf_hours,default_criticality,nominal_temp_c,nominal_vibration_mm_s,nominal_pressure_bar,nominal_rpm
+AT-001,CNC Machining Center,Precision,1200,HIGH,68.0,3.2,6.0,3200
+AT-002,Hydraulic Press 500T,Forming,950,CRITICAL,74.0,4.5,180.0,450
+AT-003,Industrial Gas Turbine,Power,1600,CRITICAL,420.0,5.1,14.5,7200
+AT-004,High-Pressure Compressor,Utilities,1100,HIGH,82.0,3.8,42.0,1800
+AT-005,Automated Packaging Line,Finishing,1500,MEDIUM,45.0,2.1,4.0,900

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.p8
+*.key
+dbt_project/profiles.yml
+
+# Generated data & local runtime state (do not commit large datasets)
+data/
+!fixtures/
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.db
+
+# dbt artifacts
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

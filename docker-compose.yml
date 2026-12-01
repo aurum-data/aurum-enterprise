@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: meridian-erp-postgres
+    environment:
+      POSTGRES_DB: ${MERIDIAN_POSTGRES_DB:-meridian_erp}
+      POSTGRES_USER: ${MERIDIAN_POSTGRES_USER:-meridian_app}
+      POSTGRES_PASSWORD: ${MERIDIAN_POSTGRES_PASSWORD:-meridian_local_dev_only}
+    ports:
+      - "${MERIDIAN_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - meridian_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MERIDIAN_POSTGRES_USER:-meridian_app} -d ${MERIDIAN_POSTGRES_DB:-meridian_erp}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  meridian_pgdata:

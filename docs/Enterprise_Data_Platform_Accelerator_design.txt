@@ -1,0 +1,528 @@
+# Enterprise Data Platform Accelerator — Project Specification
+
+## 1. Role and mission
+
+Act as a principal enterprise data architect, senior data engineer, cloud infrastructure architect, DevSecOps engineer, and data consulting practice leader.
+
+Design and implement a comprehensive, open-source enterprise data platform reference architecture in a GitHub-ready repository named:
+
+`enterprise-data-platform-accelerator`
+
+The project must demonstrate the technical, architectural, strategic, operational, and business competencies expected of an enterprise Data Practice Leader, Principal Data Architect, or Director of Data Engineering.
+
+This must be a genuinely functional reference implementation, not merely a collection of tutorials, disconnected notebooks, architectural diagrams, pseudocode, or technology demonstrations.
+
+The repository should be sufficiently polished that:
+
+- A CTO can evaluate the architectural strategy.
+- A chief data architect can evaluate the technical decisions.
+- A senior data engineer can deploy and extend the implementation.
+- A consulting practice leader can adapt the methodology for future engagements.
+- A prospective employer can evaluate the author's practical knowledge of modern enterprise data platforms.
+- A nontechnical executive can understand the business value.
+
+The primary technology platforms are Databricks and Snowflake, supported by open-source technologies and vendor-neutral architectural principles.
+
+Treat AI and machine learning as downstream consumers of a well-engineered enterprise data platform rather than the primary focus of the project.
+
+## 2. Development principles
+
+Adhere to the following throughout the project:
+
+- Enterprise-grade architectural thinking.
+- Practical, working implementations.
+- Modular and reusable components.
+- Infrastructure as code.
+- Security and governance by design.
+- Automated testing.
+- Reproducible execution.
+- Cost-aware infrastructure decisions.
+- Platform-independent business definitions.
+- Clear separation of concerns.
+- Explicit architectural trade-offs.
+- Maintainability and extensibility.
+- Minimal unnecessary dependencies.
+- Secure credential management.
+- Honest documentation of implementation and validation status.
+
+Do not introduce technologies merely to increase the number of technologies represented in the repository. Every architectural component must have a documented business or engineering justification.
+
+Do not claim production readiness, certifications, successful cloud deployments, benchmark results, or enterprise capabilities that have not actually been demonstrated.
+
+Use synthetic data exclusively.
+
+## 3. Business scenario
+
+Create a realistic fictional multinational industrial enterprise called Meridian Industrial Systems.
+
+Meridian operates geographically distributed industrial facilities containing complex, high-value equipment and has fragmented data across multiple legacy enterprise systems.
+
+The enterprise requires a modern data platform supporting:
+
+- Asset reliability.
+- Predictive maintenance.
+- Operational risk management.
+- Supply chain optimization.
+- Inventory management.
+- Procurement analytics.
+- Personnel training and qualification.
+- Financial reporting.
+- Executive decision support.
+- Downstream AI and machine learning applications.
+
+Simulate an existing organizational environment containing:
+
+- Enterprise resource planning systems.
+- Computerized maintenance management systems.
+- Inventory databases.
+- Equipment telemetry systems.
+- Supplier and procurement systems.
+- Human resources and qualification systems.
+- Financial transaction systems.
+- REST APIs.
+- Legacy relational databases.
+- Periodic flat-file deliveries.
+
+Produce a fictional client background document describing the business, existing technical environment, organizational challenges, data maturity, regulatory considerations, and modernization objectives.
+
+Identify measurable business outcomes associated with the modernization effort.
+
+## 4. Target architecture
+
+Implement two independent but functionally comparable data platform architectures:
+
+### Databricks lakehouse architecture
+
+Use:
+
+- Databricks Free Edition for personal, noncommercial learning and portfolio validation.
+- Apache Spark.
+- PySpark.
+- Spark SQL.
+- Delta Lake.
+- Unity Catalog where supported.
+- Lakeflow Jobs.
+- Lakeflow Spark Declarative Pipelines where supported and appropriate.
+- Databricks SQL.
+- Declarative Automation Bundles, formerly Databricks Asset Bundles, where supported.
+
+Implement a medallion architecture:
+
+**Bronze**
+
+- Raw source ingestion.
+- Source metadata.
+- Ingestion timestamps.
+- Schema preservation.
+- Batch identifiers.
+- Immutable ingestion history.
+- Replay support.
+
+**Silver**
+
+- Data validation.
+- Deduplication.
+- Schema enforcement and controlled evolution.
+- Missing-value handling.
+- Business entity normalization.
+- Referential integrity checks.
+- Incremental processing.
+- Change data capture semantics.
+- Quarantine tables for invalid records.
+
+**Gold**
+
+- Curated business data products.
+- Dimensional models.
+- Fact and dimension tables.
+- Aggregated business metrics.
+- Executive reporting datasets.
+- Machine learning feature datasets.
+
+### Snowflake data warehouse architecture
+
+Use:
+
+- Snowflake self-service Free Trial.
+- Snowflake SQL.
+- Virtual warehouses.
+- Internal stages.
+- COPY INTO.
+- MERGE.
+- Streams.
+- Tasks.
+- Dynamic Tables where appropriate.
+- Snowpark Python where justified.
+- dbt.
+- Snowflake role-based access controls.
+
+Implement:
+
+- Raw ingestion schemas.
+- Staging schemas.
+- Core enterprise warehouse schemas.
+- Conformed dimensions.
+- Fact tables.
+- Analytical data marts.
+- Incremental transformation pipelines.
+- Automated data quality checks.
+
+Both platform implementations must produce equivalent business metrics from the same synthetic source data.
+
+Treat the platforms as alternative architectures first, with an optional hybrid architecture. Do not assume an enterprise should deploy both without a compelling business justification.
+
+## 5. Deployment profiles
+
+Design the repository around four clearly separated deployment profiles.
+
+### Profile A — Local development
+
+This profile must be fully executable without cloud accounts or paid services.
+
+Use appropriate technologies such as:
+
+- Python.
+- Docker Compose.
+- PostgreSQL.
+- DuckDB.
+- Apache Spark.
+- Delta Lake.
+- Apache Parquet.
+- dbt Core with a compatible local adapter.
+- FastAPI.
+- Streamlit.
+
+Use open-source components to demonstrate data ingestion, transformations, dimensional modeling, data quality, business metrics, orchestration, and dashboarding.
+
+Where local implementations substitute for proprietary platform capabilities, document the distinction.
+
+The local profile must not require an active Snowflake account, Databricks workspace, proprietary API key, or paid cloud infrastructure.
+
+### Profile B — Databricks Free Edition
+
+Create a functional implementation compatible with the currently available Databricks Free Edition capabilities.
+
+Review the current official documentation before implementation:
+
+https://docs.databricks.com/aws/en/getting-started/free-edition
+
+https://docs.databricks.com/aws/en/getting-started/free-edition-limitations
+
+Account for:
+
+- Serverless-only compute.
+- Compute quotas.
+- Limited SQL warehouse capacity.
+- Restricted outbound networking.
+- Limited administrative functionality.
+- Authentication restrictions.
+- Unsupported enterprise features.
+
+Provide manual notebook or workspace deployment instructions whenever CLI, Terraform, automated authentication, or other deployment methods are unavailable.
+
+Do not require unsupported classic clusters, custom workspace storage, account-level APIs, cloud networking modifications, or enterprise identity configurations.
+
+Use this environment only for personal learning, experimentation, and noncommercial portfolio validation. Do not connect actual customer systems or use it to deliver commercial services.
+
+### Profile C — Snowflake Free Trial
+
+Create a functional implementation compatible with the current Snowflake self-service trial account.
+
+Review:
+
+https://docs.snowflake.com/en/user-guide/admin-trial-account
+
+Use cost-conscious defaults:
+
+- X-Small virtual warehouses.
+- Short auto-suspend periods.
+- Auto-resume only where appropriate.
+- Small initial datasets.
+- Explicit warehouse suspension after benchmarks.
+- Resource monitors where supported.
+- Credit consumption reporting.
+- Limited task execution.
+- No automatically enabled continuous workloads.
+
+Provide instructions for signup, configuration, authentication, data upload, SQL deployment, dbt deployment, pipeline execution, and evidence capture.
+
+The trial begins only when the user creates the account. Do not require trial activation until the local implementation is ready.
+
+Do not add payment methods, upgrade accounts, activate paid services, or create billable cloud infrastructure without explicit user authorization.
+
+### Profile D — Enterprise production reference architecture
+
+Provide production-oriented configurations, architectural designs, and infrastructure-as-code templates for capabilities exceeding the free environments.
+
+Include:
+
+- Multiple workspaces and environments.
+- Enterprise identity management.
+- Private networking.
+- Service principals.
+- Advanced security controls.
+- Automated infrastructure provisioning.
+- Cross-platform interoperability.
+- Disaster recovery.
+- Centralized monitoring.
+- Enterprise-scale orchestration.
+- Multi-account governance.
+
+Clearly label which components are working implementations, which have been tested locally, which require cloud validation, and which are production reference designs.
+
+Never represent a reference design as a validated production deployment.
+
+## 6. Synthetic enterprise data generation
+
+Implement a configurable, deterministic synthetic data generation framework.
+
+Generate related datasets representing:
+
+- Industrial facilities.
+- Equipment and assets.
+- Equipment types.
+- Equipment sensor readings.
+- Asset operating histories.
+- Maintenance work orders.
+- Equipment failures.
+- Failure modes.
+- Spare parts.
+- Inventory transactions.
+- Purchase orders.
+- Suppliers.
+- Supplier deliveries.
+- Personnel.
+- Training records.
+- Personnel qualifications.
+- Operational incidents.
+- Financial transactions.
+- Operating expenses.
+- Production output.
+
+Maintain realistic relationships between entities.
+
+Include meaningful statistical and temporal relationships, such as:
+
+- Equipment degradation before failure.
+- Maintenance frequency versus reliability.
+- Inventory shortages versus repair delays.
+- Supplier delivery delays.
+- Operating tempo versus failure rates.
+- Personnel qualification levels versus operational risk.
+- Seasonal production patterns.
+- Facility-specific operational characteristics.
+
+Introduce controlled data quality problems:
+
+- Duplicate records.
+- Missing values.
+- Invalid identifiers.
+- Late-arriving records.
+- Out-of-order events.
+- Invalid timestamps.
+- Schema changes.
+- Referential integrity violations.
+- Conflicting updates.
+- Unexpected categorical values.
+
+Use configurable random seeds.
+
+Provide multiple data scales:
+
+| Profile | Facilities | Assets | Sensor records |
+|---|---:|---:|---:|
+| Smoke test | 2 | 25 | 1,000 |
+| Small | 5 | 250 | 25,000 |
+| Medium | 15 | 2,000 | 500,000 |
+| Large | 50 | 10,000 | 5,000,000 |
+| Stress test | Configurable | Configurable | Configurable |
+
+Default to smoke-test or small datasets when using free cloud environments.
+
+Support CSV, JSON Lines, and Parquet output.
+
+Create a synthetic change-event feed with inserts, updates, and deletes for incremental ingestion and CDC demonstrations.
+
+Do not commit large generated datasets to GitHub. Commit only small reproducible fixtures.
+
+## 7. Data ingestion and orchestration
+
+Implement representative ingestion patterns:
+
+- Batch file ingestion.
+- Incremental file ingestion.
+- REST API ingestion.
+- Relational database extraction.
+- Change data capture.
+- Event-driven or microbatch ingestion.
+- Historical backfill.
+
+Create a local simulated source system using PostgreSQL and FastAPI.
+
+Where native CDC connectors or streaming infrastructure are unavailable, implement reproducible change-event simulations with equivalent processing semantics.
+
+Demonstrate:
+
+- Idempotency.
+- Watermarking.
+- Checkpointing.
+- Retry handling.
+- Exponential backoff.
+- Duplicate prevention.
+- Late-arriving data processing.
+- Dead-letter handling.
+- Quarantine processing.
+- Pipeline dependency management.
+- Replay and recovery.
+
+Provide platform-native orchestration for Databricks and Snowflake where supported, together with a locally executable orchestration mechanism.
+
+Do not falsely describe microbatch processing as real-time streaming. Clearly document the semantics of each implementation.
+
+## 8. Enterprise data modeling
+
+Develop a documented enterprise logical data model.
+
+Implement dimensional models using established data warehouse design principles.
+
+Include conformed dimensions such as:
+
+- DIM_DATE
+- DIM_FACILITY
+- DIM_ASSET
+- DIM_ASSET_TYPE
+- DIM_SUPPLIER
+- DIM_PART
+- DIM_PERSONNEL
+
+Include fact tables such as:
+
+- FACT_SENSOR_READING
+- FACT_MAINTENANCE
+- FACT_EQUIPMENT_FAILURE
+- FACT_INVENTORY_TRANSACTION
+- FACT_PROCUREMENT
+- FACT_OPERATIONAL_INCIDENT
+- FACT_FINANCIAL_TRANSACTION
+- FACT_PRODUCTION
+
+Demonstrate:
+
+- Surrogate keys.
+- Natural keys.
+- Slowly Changing Dimensions Type 1 and Type 2.
+- Historical tracking.
+- Point-in-time correctness.
+- Late-arriving dimensions.
+- Incremental fact loading.
+- Explicit table grain.
+- Referential integrity.
+- Conformed business definitions.
+
+Provide entity-relationship diagrams, source-to-target mappings, table descriptions, data dictionaries, and transformation lineage.
+
+Use Mermaid diagrams and other version-controlled diagram formats.
+
+## 9. dbt implementation
+
+Create a professional dbt project demonstrating:
+
+- Source definitions.
+- Staging models.
+- Intermediate models.
+- Core warehouse models.
+- Business-facing marts.
+- Incremental materializations.
+- Snapshots.
+- Reusable macros.
+- Model contracts where supported.
+- Generic tests.
+- Custom tests.
+- Source freshness checks.
+- Documentation.
+- Dependency graphs.
+- Environment-specific configuration.
+
+Support Snowflake as a primary deployment target.
+
+Support Databricks and DuckDB through appropriate adapters where technically practical.
+
+Share business logic and definitions across targets while allowing platform-specific physical optimizations.
+
+Avoid forcing identical SQL implementations when the platforms differ materially.
+
+Create parity tests verifying that the same business metrics are calculated consistently across the local, Databricks, and Snowflake implementations.
+
+## 10. Open data formats and interoperability
+
+Demonstrate knowledge of:
+
+- Apache Parquet.
+- Delta Lake.
+- Apache Iceberg.
+- Open table formats.
+- Catalog interoperability.
+- Separation of storage and compute.
+- Schema evolution.
+- Table snapshots.
+- Time travel.
+- Vendor lock-in considerations.
+
+Implement an optional cross-platform interoperability demonstration involving Snowflake and Databricks Unity Catalog.
+
+Review:
+
+https://docs.snowflake.com/en/user-guide/tables-iceberg-configure-catalog-integration-rest-unity
+
+https://docs.snowflake.com/en/user-guide/tutorials/tables-iceberg-set-up-bidirectional-access-to-unity-catalog
+
+Provide:
+
+- An architecture diagram.
+- Authentication requirements.
+- Storage requirements.
+- Catalog integration configuration.
+- Sample SQL.
+- Databricks-side configuration.
+- Read and write validation procedures.
+- Security considerations.
+- Cost considerations.
+- Recovery procedures.
+- Known limitations.
+
+If the free environments cannot support native interoperability, implement a local Iceberg demonstration where practical and an explicit file-based exchange mechanism using Parquet.
+
+Explain that exchanging Parquet files is not equivalent to sharing a transactionally managed Iceberg table.
+
+Document the enterprise deployment steps separately.
+
+Do not activate paid infrastructure simply to demonstrate interoperability.
+
+## 11. Data governance and security
+
+Implement a governance framework suitable for an enterprise reference architecture.
+
+Include:
+
+- Data ownership.
+- Data stewardship.
+- Data classification.
+- Business glossaries.
+- Data catalogs.
+- Data contracts.
+- Metadata management.
+- Data lineage.
+- Retention policies.
+- Access control policies.
+- Personally identifiable information handling.
+- Auditability.
+- Change management.
+- Data product ownership.
+
+Define representative personas:
+
+- Platform administrator.
+- Data engineer.
+- Data architect.
+- Data steward.
+- Data analyst

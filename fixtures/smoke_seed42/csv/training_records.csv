@@ -1,0 +1,17 @@
+training_id,personnel_id,course_name,completed_date,score_pct,hours_completed
+TRN-000001,PER-00001,Predictive Diagnostics,2026-03-06,90.5,16
+TRN-000002,PER-00002,OSHA 30 Industrial,2025-10-25,93.5,8
+TRN-000003,PER-00003,Lean Maintenance,2026-04-26,97.6,24
+TRN-000004,PER-00004,Lockout-Tagout Refresher,2026-03-21,73.0,4
+TRN-000005,PER-00005,Predictive Diagnostics,2025-12-15,82.4,8
+TRN-000006,PER-00006,OSHA 30 Industrial,2025-09-25,94.6,24
+TRN-000007,PER-00007,Lean Maintenance,2026-02-23,98.7,16
+TRN-000008,PER-00008,Lockout-Tagout Refresher,2026-03-03,86.4,24
+TRN-000009,PER-00009,Predictive Diagnostics,2026-03-13,98.2,4
+TRN-000010,PER-00010,OSHA 30 Industrial,2026-04-09,73.3,8
+TRN-000011,PER-00011,Lean Maintenance,2026-01-19,99.8,4
+TRN-000012,PER-00012,Lockout-Tagout Refresher,2025-09-06,93.0,24
+TRN-000013,PER-00013,Predictive Diagnostics,2025-09-07,97.0,4
+TRN-000014,PER-00014,OSHA 30 Industrial,2025-12-25,80.8,4
+TRN-000015,PER-00015,Lean Maintenance,2025-10-12,90.5,8
+TRN-000016,PER-00016,Lockout-Tagout Refresher,2026-02-06,74.6,16

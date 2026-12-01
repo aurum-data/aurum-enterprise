@@ -1,0 +1,8 @@
+{"expense_id":"EXP-000001","facility_id":"FAC-001","expense_date":"2026-05-02","expense_category":"ENERGY","amount_usd":42382.34}
+{"expense_id":"EXP-000002","facility_id":"FAC-001","expense_date":"2026-05-02","expense_category":"DIRECT_LABOR","amount_usd":66944.31}
+{"expense_id":"EXP-000003","facility_id":"FAC-001","expense_date":"2026-05-02","expense_category":"UTILITIES","amount_usd":42956.94}
+{"expense_id":"EXP-000004","facility_id":"FAC-001","expense_date":"2026-05-02","expense_category":"COMPLIANCE","amount_usd":39899.25}
+{"expense_id":"EXP-000005","facility_id":"FAC-002","expense_date":"2026-05-02","expense_category":"ENERGY","amount_usd":34193.5}
+{"expense_id":"EXP-000006","facility_id":"FAC-002","expense_date":"2026-05-02","expense_category":"DIRECT_LABOR","amount_usd":85248.06}
+{"expense_id":"EXP-000007","facility_id":"FAC-002","expense_date":"2026-05-02","expense_category":"UTILITIES","amount_usd":82613.32}
+{"expense_id":"EXP-000008","facility_id":"FAC-002","expense_date":"2026-05-02","expense_category":"COMPLIANCE","amount_usd":86185.28}

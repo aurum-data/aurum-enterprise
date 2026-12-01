@@ -1,0 +1,7 @@
+supplier_id,supplier_name,region,supplier_tier,contracted_lead_time_days,quality_rating
+SUP-001,Meridian Partner Supply 01 Corp,North America,STRATEGIC,5,4.59
+SUP-002,Meridian Partner Supply 02 Corp,Europe,PREFERRED,10,3.83
+SUP-003,Meridian Partner Supply 03 Corp,APAC,STANDARD,16,3.5
+SUP-004,Meridian Partner Supply 04 Corp,North America,STRATEGIC,5,4.22
+SUP-005,Meridian Partner Supply 05 Corp,Europe,PREFERRED,10,3.67
+SUP-006,Meridian Partner Supply 06 Corp,APAC,STANDARD,16,3.38

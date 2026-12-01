@@ -1,0 +1,4 @@
+incident_id,facility_id,asset_id,personnel_id,incident_date,incident_type,severity_score,lost_hours,financial_impact_usd
+INC-000001,FAC-001,AST-00017,PER-00003,2026-05-18,SAFETY_STOP,4,13.15,8768.96
+INC-000002,FAC-002,AST-00014,PER-00009,2026-05-05,NEAR_MISS,2,2.49,5290.14
+INC-000003,FAC-002,AST-00016,PER-00016,2026-05-27,QUALITY_DEFECT,1,1.63,3846.18

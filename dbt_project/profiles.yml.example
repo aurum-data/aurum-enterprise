@@ -1,0 +1,27 @@
+meridian_enterprise:
+  target: local_duckdb
+  outputs:
+    local_duckdb:
+      type: duckdb
+      path: "{{ env_var('MERIDIAN_DUCKDB_PATH', '../data/meridian_local.duckdb') }}"
+      threads: 4
+
+    snowflake_trial:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'REPLACE_ME') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'REPLACE_ME') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'REPLACE_ME') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'MERIDIAN_TRANSFORM_ROLE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'MERIDIAN_DW') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'MERIDIAN_TRANSFORM_WH') }}"
+      schema: CORE
+      threads: 4
+
+    databricks_free:
+      type: databricks
+      catalog: "{{ env_var('DATABRICKS_CATALOG', 'meridian_dev') }}"
+      schema: gold
+      host: "{{ env_var('DATABRICKS_HOST', 'REPLACE_ME') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH', 'REPLACE_ME') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN', 'REPLACE_ME') }}"
+      threads: 2

@@ -1,0 +1,7 @@
+failure_mode_id,failure_mode_name,subsystem,default_severity,avg_repair_hours
+FM-001,Bearing Wear,Mechanical,HIGH,14.0
+FM-002,Thermal Overload,Thermal,CRITICAL,22.0
+FM-003,Hydraulic Seal Leak,Hydraulic,HIGH,10.5
+FM-004,Sensor Calibration Drift,Electrical,LOW,4.0
+FM-005,Gearbox Fatigue,Mechanical,CRITICAL,28.0
+FM-006,Power Supply Fault,Electrical,MEDIUM,8.0
